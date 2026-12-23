@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="OPERATION: WORLD FRONT — an original game concept by WorldForge. Explore, collaborate and make an impact.">
+<title>OPERATION: WORLD FRONT | WorldForge</title>
+<style>
+:root{--bg:#0b1220;--panel:#111d30;--panel2:#15243a;--ink:#edf4ff;--muted:#a9b8cc;--line:#263951;--accent:#72e0bd;--blue:#6daeff;--gold:#f4c66a;--max:1160px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:#0b1220eF;backdrop-filter:blur(14px);border-bottom:1px solid #24334a}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.04em}.mark{width:36px;height:36px;border:1px solid #5bd6b2;border-radius:10px;display:grid;place-items:center;color:var(--accent);font-size:18px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.2em;font-weight:650}
+nav{display:flex;gap:25px;color:#c3d0e0;font-size:13px}nav a:hover,.textlink:hover{color:var(--accent)}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 17px;border-radius:9px;background:var(--accent);color:#082018;font-weight:800;font-size:13px;border:1px solid var(--accent);transition:.2s}.nav-cta:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}.btn.secondary{background:transparent;color:var(--ink);border-color:#50637b}.btn.secondary:hover{border-color:var(--accent);color:var(--accent)}
+.hero{padding:82px 0 68px;overflow:hidden;position:relative}.hero:before{content:"";position:absolute;width:650px;height:650px;right:-180px;top:-210px;background:radial-gradient(circle,#1c547055 0,transparent 68%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center;position:relative}.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:800}.hero h1{font-size:clamp(42px,6vw,76px);line-height:.99;letter-spacing:-.055em;margin:17px 0 22px;max-width:690px}.hero h1 span{color:var(--accent)}.lead{color:#bdcadd;font-size:17px;max-width:580px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:28px}.chip{border:1px solid #344a64;background:#132138;color:#c5d4e7;border-radius:99px;padding:6px 11px;font-size:11px}
+.art{min-height:390px;border:1px solid #36516d;border-radius:20px;overflow:hidden;position:relative;background:linear-gradient(150deg,#1c3e52,#142c43 54%,#101b2b);box-shadow:0 30px 80px #0008}.art svg{width:100%;height:100%;position:absolute;inset:0}.art-label{position:absolute;left:22px;bottom:20px;right:22px;display:flex;justify-content:space-between;align-items:end;gap:12px}.art-label strong{font-size:13px;letter-spacing:.13em}.art-label span{font-size:10px;color:#c0d0df}
+section{padding:76px 0;border-top:1px solid #1d2b40}.section-head{max-width:690px;margin-bottom:34px}.section-head h2{font-size:clamp(29px,4vw,43px);line-height:1.1;letter-spacing:-.035em;margin:10px 0 13px}.section-head p{color:var(--muted);margin:0}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(145deg,#142238,#101a2b);border:1px solid var(--line);border-radius:14px;padding:22px}.card .icon{width:39px;height:39px;display:grid;place-items:center;background:#1c3d45;border:1px solid #32665e;border-radius:10px;color:var(--accent);font-size:18px;margin-bottom:16px}.card h3{font-size:17px;margin:0 0 8px}.card p{font-size:14px;color:var(--muted);margin:0}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}.about-copy{font-size:15px;color:#c0ccdc}.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fact{padding:18px;border:1px solid var(--line);border-radius:12px;background:#111d30}.fact b{display:block;font-size:13px;color:var(--accent);margin-bottom:4px}.fact span{font-size:13px;color:var(--muted)}
+.gallery{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.shot{border:1px solid #344b65;border-radius:14px;overflow:hidden;background:#13263a;min-height:220px;position:relative}.shot svg{display:block;width:100%;height:100%;min-height:220px}.shot-caption{position:absolute;bottom:0;left:0;right:0;padding:28px 16px 13px;background:linear-gradient(transparent,#08111ee8);font-size:12px;font-weight:750;letter-spacing:.05em}.gallery-side{display:grid;gap:16px}.gallery-side .shot{min-height:152px}.gallery-side svg{min-height:152px}
+.demo{display:grid;grid-template-columns:1fr .8fr;gap:22px;align-items:center}.demo-box{border:1px solid #3b5874;border-radius:15px;background:#101d2e;padding:12px}.demo-box iframe{width:100%;height:360px;border:0;border-radius:9px;background:#263f4a}.demo-note{font-size:13px;color:var(--muted)}.demo-note strong{color:var(--gold)}
+.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.phase{border-top:2px solid #3d6077;padding:17px 14px;background:#111d30;border-radius:0 0 12px 12px}.phase .num{color:var(--accent);font-size:11px;letter-spacing:.15em;font-weight:850}.phase h3{font-size:15px;margin:7px 0}.phase p{font-size:12px;color:var(--muted);margin:0}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:16px}.member{display:flex;gap:15px;align-items:center}.avatar{width:54px;height:54px;flex:none;border-radius:14px;background:linear-gradient(135deg,#245d62,#243d65);display:grid;place-items:center;color:var(--accent);font-weight:900;font-size:19px}.member h3{font-size:15px;margin:0}.member p{font-size:12px;color:var(--muted);margin:3px 0 0}
+.callout{padding:32px;border:1px solid #3a5b68;border-radius:16px;background:linear-gradient(120deg,#14313b,#14233a);display:flex;justify-content:space-between;align-items:center;gap:22px}.callout h2{margin:0 0 6px;font-size:25px}.callout p{margin:0;color:var(--muted);font-size:14px}
+footer{padding:28px 0 40px;color:#8192a9;font-size:12px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px}
+.tag{font-size:10px;color:var(--gold);border:1px solid #665332;padding:4px 8px;border-radius:30px;display:inline-block;margin-bottom:12px}
+@media(max-width:850px){nav{display:none}.hero-grid,.about-grid,.demo{grid-template-columns:1fr}.art{min-height:330px}.grid3{grid-template-columns:1fr 1fr}.roadmap{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.wrap{width:min(100% - 28px,var(--max))}.hero{padding:58px 0}.grid3,.gallery,.team,.roadmap{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}.art{min-height:270px}.callout{align-items:flex-start;flex-direction:column}.demo-box iframe{height:330px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#home"><span class="mark">W</span><span>WORLDFORGE<small>INDEPENDENT GAME STUDIO</small></span></a>
+<nav><a href="#about">About</a><a href="#features">Features</a><a href="#gallery">Gallery</a><a href="#prototype">Prototype</a><a href="#team">Team</a></nav>
+<a class="nav-cta" href="#prototype">PLAY PROTOTYPE ↗</a>
+</div></header>
+<main>
+<section class="hero" id="home" style="border:0">
+<div class="wrap hero-grid">
+<div><div class="eyebrow">WORLDFORGE PRESENTS · ORIGINAL GAME CONCEPT</div>
+<h1>OPERATION:<br><span>WORLD FRONT</span></h1>
+<p class="lead">A connected fictional world built around exploration, cooperation and meaningful missions. A first step toward a larger multiplayer adventure for PC and mobile.</p>
+<div class="actions"><a class="btn" href="#prototype">Explore the prototype ↗</a><a class="btn secondary" href="#about">Discover the project</a></div>
+<div class="chips"><span class="chip">GAME CONCEPT</span><span class="chip">PC + ANDROID · PLANNED</span><span class="chip">3D MULTIPLAYER · VISION</span></div>
+</div>
+<div class="art" aria-label="Original abstract game environment artwork">
+<svg viewBox="0 0 700 480" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated mountains, river and futuristic relief outpost">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#1d5267"/><stop offset="1" stop-color="#182b42"/></linearGradient><linearGradient id="river" x2="1" y2="1"><stop stop-color="#65c7c0"/><stop offset="1" stop-color="#245b82"/></linearGradient></defs>
+<rect width="700" height="480" fill="url(#sky)"/><circle cx="535" cy="95" r="48" fill="#f0d89a" opacity=".8"/>
+<path d="M0 265L120 105 220 245 335 72 475 250 570 125 700 270V480H0Z" fill="#263f52"/><path d="M0 305L150 175 260 300 390 150 530 310 635 195 700 280V480H0Z" fill="#315b62"/>
+<path d="M120 105l-27 38 34-13 18 19 10-23 20 24-55-45M335 72l-39 55 40-21 22 29 16-28 29 40-68-75" fill="#d1e0df" opacity=".75"/>
+<path d="M0 370Q160 300 275 360T520 345T700 370V480H0Z" fill="#244c4b"/>
+<path d="M220 480Q310 390 390 380Q470 370 520 300Q560 250 700 260V330Q590 315 555 370Q510 440 410 480Z" fill="url(#river)" opacity=".95"/>
+<g transform="translate(425 255)"><rect x="0" y="38" width="150" height="75" rx="5" fill="#172c3b" stroke="#83b6b0" stroke-width="3"/><path d="M-12 40L75 0 162 40Z" fill="#34566a" stroke="#83b6b0" stroke-width="3"/><rect x="20" y="62" width="28" height="51" fill="#6daeff"/><rect x="63" y="58" width="55" height="20" fill="#7ee0c0" opacity=".8"/><path d="M75 0V-35" stroke="#c6d8e5" stroke-width="3"/><path d="M75-35l32 10-32 10Z" fill="#72e0bd"/></g>
+<g fill="#102d2b"><circle cx="80" cy="300" r="28"/><circle cx="120" cy="330" r="33"/><circle cx="620" cy="330" r="37"/><circle cx="665" cy="350" r="28"/></g>
+<path d="M0 420Q180 385 300 430T700 410V480H0Z" fill="#172e38"/>
+<g fill="#e8f4ef" opacity=".75"><circle cx="80" cy="70" r="2"/><circle cx="180" cy="48" r="2"/><circle cx="620" cy="180" r="2"/><circle cx="270" cy="95" r="2"/></g>
+</svg>
+<div class="art-label"><strong>THE WORLD IS YOURS TO EXPLORE</strong><span>CONCEPT ENVIRONMENT · WORLD 01</span></div>
+</div>
+</div></section>
+
+<section id="about"><div class="wrap">
+<div class="section-head"><div class="eyebrow">01 / PROJECT OVERVIEW</div><h2>A world shaped by teamwork.</h2><p>OPERATION: WORLD FRONT is an original game concept from WorldForge. The long-term vision is a multilingual, cross-platform 3D multiplayer experience. The current build is an early 2D browser prototype used to explore basic gameplay systems.</p></div>
+<div class="about-grid"><div class="about-copy"><span class="tag">THE CORE IDEA</span><p>Players enter a fictional world, explore varied environments and work together through objective-based missions. The project is being developed in stages, starting with small playable experiments before moving toward the larger 3D vision.</p><p>Our focus is on accessible controls, clear objectives, a welcoming player experience and a world that can grow through future updates.</p></div>
+<div class="facts"><div class="fact"><b>GENRE</b><span>Exploration · Co-op concept</span></div><div class="fact"><b>PLATFORMS</b><span>Windows PC + Android (planned)</span></div><div class="fact"><b>VISUAL DIRECTION</b><span>Realistic 3D (planned)</span></div><div class="fact"><b>ENGINE</b><span>Unity (planned)</span></div><div class="fact"><b>CURRENT BUILD</b><span>2D browser prototype</span></div><div class="fact"><b>STUDIO</b><span>WorldForge</span></div></div></div>
+</div></section>
+
+<section id="features"><div class="wrap">
+<div class="section-head"><div class="eyebrow">02 / DESIGN PILLARS</div><h2>Built around shared experiences.</h2><p>These are the guiding ideas behind the project. Features marked as planned are part of the future vision, not yet implemented in the prototype.</p></div>
+<div class="grid3">
+<div class="card"><div class="icon">⌖</div><h3>Explore a living world</h3><p>Discover fictional locations, natural environments and points of interest across a connected game world.</p></div>
+<div class="card"><div class="icon">◎</div><h3>Cooperative missions</h3><p>Objective-based gameplay designed to reward communication, coordination and helping teammates.</p></div>
+<div class="card"><div class="icon">文</div><h3>Multilingual access</h3><p>A future language-selection experience intended to make the game more accessible to players worldwide.</p></div>
+<div class="card"><div class="icon">▣</div><h3>Cross-platform ambition</h3><p>Designed with Windows PC and Android in mind, subject to future technical development.</p></div>
+<div class="card"><div class="icon">◇</div><h3>Immersive 3D direction</h3><p>A realistic visual direction is planned for a future Unity-based version of the game.</p></div>
+<div class="card"><div class="icon">↗</div><h3>Iterative development</h3><p>Build small, test ideas, learn from feedback and expand the experience in achievable stages.</p></div>
+</div></div></section>
+
+<section id="gallery"><div class="wrap">
+<div class="section-head"><div class="eyebrow">03 / VISUAL CONCEPTS</div><h2>Early world-building explorations.</h2><p>These original portfolio illustrations communicate the visual direction. They are concept visuals, not screenshots from a finished 3D game.</p></div>
+<div class="gallery">
+<div class="shot"><svg viewBox="0 0 700 330" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g1" x2="0" y2="1"><stop stop-color="#234d69"/><stop offset="1" stop-color="#101e31"/></linearGradient></defs><rect width="700" height="330" fill="url(#g1)"/><circle cx="540" cy="65" r="35" fill="#f2d89c"/><path d="M0 220L130 70 260 220 390 50 530 225 630 95 700 205V330H0Z" fill="#294b59"/><path d="M0 260L170 150 300 270 440 130 590 265 700 190V330H0Z" fill="#47726b"/><path d="M0 300Q180 240 330 290T700 270V330H0" fill="#163c43"/><path d="M250 330Q330 255 450 250T700 210V265Q540 300 490 330Z" fill="#4aa5b1"/><g transform="translate(430 170)" fill="#152b3a" stroke="#9ac9bf" stroke-width="3"><path d="M0 40L70 0 140 40V100H0Z"/><path d="M-10 40L70-10 150 40Z" fill="#547887"/><rect x="20" y="58" width="28" height="42" fill="#6daeff"/><rect x="72" y="58" width="45" height="18" fill="#72e0bd"/></g></svg><div class="shot-caption">01 — HIGHLAND RELIEF OUTPOST · CONCEPT</div></div>
+<div class="gallery-side">
+<div class="shot"><svg viewBox="0 0 450 220" preserveAspectRatio="xMidYMid slice"><rect width="450" height="220" fill="#1b344b"/><path d="M0 170L100 55 190 165 280 45 450 170V220H0Z" fill="#315d64"/><path d="M0 190Q120 130 220 180T450 150V220H0" fill="#183b43"/><path d="M260 220Q300 160 370 145T450 130V180Q360 190 340 220Z" fill="#3d99ad"/><circle cx="350" cy="52" r="24" fill="#e9d5a0"/></svg><div class="shot-caption">02 — RIVER VALLEY · ENVIRONMENT STUDY</div></div>
+<div class="shot"><svg viewBox="0 0 450 220" preserveAspectRatio="xMidYMid slice"><rect width="450" height="220" fill="#15263a"/><path d="M0 160L80 90 150 150 250 55 350 150 450 80V220H0Z" fill="#2d4b5d"/><g fill="#1a3a3d"><circle cx="70" cy="155" r="35"/><circle cx="125" cy="170" r="40"/><circle cx="390" cy="160" r="45"/></g><g transform="translate(190 95)" fill="#1d394b" stroke="#72e0bd" stroke-width="2"><rect width="100" height="80"/><path d="M-10 0L50-35 110 0Z"/><rect x="15" y="25" width="25" height="55" fill="#6daeff"/><rect x="55" y="22" width="30" height="18" fill="#72e0bd"/></g></svg><div class="shot-caption">03 — FIELD BASE · STRUCTURE STUDY</div></div>
+</div></div></div></section>
+
+<section id="prototype"><div class="wrap">
+<div class="section-head"><div class="eyebrow">04 / PLAYABLE EXPERIMENT</div><h2>Try the first prototype.</h2><p>This small 2D browser game tests movement, collision, collectible objectives and a mission-completion loop. It is a prototype experiment, separate from the planned 3D multiplayer game.</p></div>
+<div class="demo"><div class="demo-box"><iframe src="prototype.html" title="Operation World Front 2D playable prototype" loading="lazy"></iframe></div><div><span class="tag">EARLY PLAYABLE BUILD</span><h3>Global Relief mission</h3><p class="about-copy">Explore the map, collect all three supply crates and return to the relief hub. Use WASD or the arrow keys to move. Trees and water block your path.</p><p class="demo-note"><strong>Prototype status:</strong> playable 2D browser demo. No multiplayer or 3D systems are implemented yet.</p><a class="btn secondary" href="prototype.html" target="_blank" rel="noopener">Open prototype separately ↗</a></div></div>
+</div></section>
+
+<section id="roadmap"><div class="wrap">
+<div class="section-head"><div class="eyebrow">05 / DEVELOPMENT ROADMAP</div><h2>From first build to bigger worlds.</h2><p>A practical staged plan. Future milestones will depend on learning, testing and available development time.</p></div>
+<div class="roadmap">
+<div class="phase"><div class="num">PHASE 01 · CURRENT</div><h3>Concept + 2D prototype</h3><p>Define the game idea and test movement, map collisions, collectibles and mission flow in a browser demo.</p></div>
+<div class="phase"><div class="num">PHASE 02 · NEXT</div><h3>Design + learning</h3><p>Develop story, mission structure, interface sketches and learn Unity fundamentals and 3D workflows.</p></div>
+<div class="phase"><div class="num">PHASE 03 · PLANNED</div><h3>3D vertical slice</h3><p>Build a small 3D environment, basic character controller and one polished single-player mission.</p></div>
+<div class="phase"><div class="num">PHASE 04 · LONG-TERM</div><h3>Multiplayer exploration</h3><p>Research networking, language options, performance and cross-platform feasibility.</p></div>
+</div></div></section>
+
+<section id="team"><div class="wrap">
+<div class="section-head"><div class="eyebrow">06 / THE TEAM</div><h2>WorldForge.</h2><p>A creative team identity focused on turning imaginative concepts into playable experiences.</p></div>
+<div class="team">
+<div class="card member"><div class="avatar">WF</div><div><h3>WorldForge</h3><p>Game project team · Concept and prototype</p></div></div>
+<div class="card member"><div class="avatar">S</div><div><h3>Game Design & Prototype Development</h3><p>Project concept, gameplay planning, basic programming and documentation</p></div></div>
+</div>
+<p class="demo-note" style="margin-top:16px">Add your confirmed team members' names and roles here before submitting. Do not list anyone as a team member without their agreement.</p>
+</div></section>
+
+<section><div class="wrap"><div class="callout"><div><div class="eyebrow">LET'S BUILD WHAT'S NEXT</div><h2>Every big world starts with a first step.</h2><p>OPERATION: WORLD FRONT is an evolving student game-development project by WorldForge.</p></div><a class="btn" href="#prototype">Play the prototype ↗</a></div></div></section>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> WorldForge · OPERATION: WORLD FRONT</span><span>Original student concept · Prototype in development</span></div></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body></html>
